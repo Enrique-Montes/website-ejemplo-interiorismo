@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veta — Estudio de Interiorismo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1e2023;
+    --ink-soft:#2a2c2f;
+    --paper:#e8e3d9;
+    --paper-alt:#ded6c4;
+    --wine:#6b3341;
+    --wine-deep:#4f2531;
+    --brass:#a9814c;
+    --brass-deep:#87683c;
+    --muted-on-paper:#726b5d;
+    --muted-on-ink:rgba(232,227,217,.6);
+    --line-on-paper:rgba(30,32,35,.14);
+    --line-on-ink:rgba(232,227,217,.16);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:.001ms !important; transition-duration:.001ms !important; scroll-behavior:auto !important;}
+  }
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:'Manrope',sans-serif; font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Bodoni Moda',serif; font-weight:500; margin:0; letter-spacing:-.005em;}
+  a{color:inherit;}
+  img,svg{display:block; max-width:100%;}
+  .mono{font-family:'Space Mono',monospace;}
+  .wrap{max-width:1140px; margin:0 auto; padding:0 28px;}
+  :focus-visible{outline:2px solid var(--wine-deep); outline-offset:3px;}
+
+  .eyebrow{font-family:'Space Mono',monospace; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--wine-deep); margin-bottom:10px;}
+  .eyebrow.on-ink{color:var(--brass);}
+
+  header{position:sticky; top:0; z-index:50; background:rgba(232,227,217,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--line-on-paper);}
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:18px 28px; max-width:1140px; margin:0 auto;}
+  .brand{font-family:'Bodoni Moda',serif; font-size:22px; font-weight:500; letter-spacing:.04em;}
+  .nav-links{display:flex; align-items:center; gap:30px; list-style:none; margin:0; padding:0; font-size:14.5px;}
+  .nav-links a{text-decoration:none; color:var(--ink-soft);}
+  .nav-links a:hover{color:var(--wine-deep);}
+  .btn{font-family:'Manrope',sans-serif; font-weight:600; font-size:13.5px; padding:11px 22px; border:1px solid var(--ink); text-decoration:none; display:inline-flex; align-items:center; gap:8px; cursor:pointer; background:none;}
+  .btn-wine{background:var(--wine); color:var(--paper); border-color:var(--wine);}
+  .btn-wine:hover{background:var(--wine-deep); border-color:var(--wine-deep);}
+  .btn-ghost-ink{border-color:var(--line-on-ink); color:var(--paper);}
+  .btn-ghost-ink:hover{border-color:var(--paper);}
+  .menu-toggle{display:none; background:none; border:none; cursor:pointer; padding:6px;}
+  .menu-toggle span{display:block; width:22px; height:2px; background:var(--ink); margin:5px 0;}
+
+  .hero{background:var(--ink); color:var(--paper); padding:104px 0 70px;}
+  .hero h1{font-size:clamp(34px,4.8vw,56px); max-width:16ch; color:var(--paper);}
+  .hero p.lede{max-width:44ch; margin-top:22px; font-size:17px; color:var(--muted-on-ink);}
+  .hero-actions{display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;}
+
+  .swatch-strip{display:flex; gap:10px; margin-top:56px; flex-wrap:wrap;}
+  .swatch{width:52px; height:52px; border:1px solid var(--line-on-ink);}
+
+  section{padding:90px 0;}
+  .section-head{display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:46px; flex-wrap:wrap;}
+  .section-head h2{font-size:clamp(27px,3.3vw,38px); max-width:22ch;}
+  .section-head p{max-width:36ch; color:var(--muted-on-paper); font-size:14.5px; margin-top:8px;}
+
+  .materials{background:var(--paper-alt);}
+  .materials-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:20px;}
+  .material-chip .block{aspect-ratio:1; border:1px solid var(--line-on-paper);}
+  .material-chip .code{font-size:10.5px; margin-top:10px; color:var(--muted-on-paper); letter-spacing:.04em;}
+  .material-chip .name{font-family:'Bodoni Moda',serif; font-size:15px; margin-top:2px;}
+
+  .project-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px;}
+  .card{background:#fff; border:1px solid var(--line-on-paper); display:grid; grid-template-columns:130px 1fr;}
+  .card-art{background:var(--paper-alt); display:flex; align-items:center; justify-content:center; padding:20px; border-right:1px solid var(--line-on-paper);}
+  .card-art svg{width:100%; height:100%; color:var(--ink);}
+  .card-body{padding:20px 22px;}
+  .card-type{font-family:'Space Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--wine-deep);}
+  .card-title{font-family:'Bodoni Moda',serif; font-size:20px; margin-top:6px;}
+  .card-meta{font-size:13px; color:var(--muted-on-paper); margin-top:8px;}
+  .card-swatches{display:flex; gap:6px; margin-top:14px;}
+  .card-swatches span{width:18px; height:18px; display:block; border:1px solid var(--line-on-paper);}
+
+  .proceso{background:var(--ink); color:var(--paper);}
+  .proceso .section-head h2{color:var(--paper);}
+  .proceso .section-head p{color:var(--muted-on-ink);}
+  .proceso-list{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line-on-ink); border:1px solid var(--line-on-ink);}
+  .proceso-item{background:var(--ink); padding:28px 22px;}
+  .proceso-item .num{font-family:'Space Mono',monospace; font-size:12px; color:var(--brass);}
+  .proceso-item h3{font-size:18px; margin-top:14px; color:var(--paper);}
+  .proceso-item p{font-size:13.5px; color:var(--muted-on-ink); margin-top:10px;}
+
+  .contact{background:var(--paper);}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start;}
+  .contact h2{font-size:clamp(27px,3.5vw,40px); max-width:14ch;}
+  .contact p.lede{color:var(--muted-on-paper); margin-top:16px; max-width:40ch;}
+  .contact-links{margin-top:26px; display:flex; flex-direction:column; gap:14px; font-size:15px;}
+  .contact-links a{text-decoration:none; border-bottom:1px solid var(--line-on-paper); padding-bottom:2px; width:fit-content;}
+  form{display:flex; flex-direction:column; gap:16px;}
+  form input, form textarea{background:transparent; border:none; border-bottom:1px solid var(--line-on-paper); color:var(--ink); font-family:'Manrope',sans-serif; font-size:15px; padding:10px 2px; resize:none;}
+  form input::placeholder, form textarea::placeholder{color:var(--muted-on-paper);}
+  form label{font-family:'Space Mono',monospace; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted-on-paper); margin-bottom:-8px;}
+
+  footer{padding:30px 0; background:var(--ink); border-top:1px solid var(--line-on-ink);}
+  .foot-row{display:flex; justify-content:space-between; align-items:center; color:var(--muted-on-ink); font-size:13px; flex-wrap:wrap; gap:12px;}
+  .foot-row .brand{color:var(--paper); font-size:16px;}
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:none;}
+
+  @media (max-width:920px){
+    .materials-grid{grid-template-columns:repeat(3,1fr);}
+    .project-grid{grid-template-columns:1fr;}
+    .proceso-list{grid-template-columns:1fr 1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:720px){
+    .nav-links{position:fixed; inset:62px 0 0 0; background:var(--paper); flex-direction:column; align-items:flex-start; padding:34px 28px; gap:26px; font-size:19px; transform:translateX(100%); transition:transform .3s ease;}
+    .nav-links.open{transform:translateX(0);}
+    .menu-toggle{display:block;}
+    .materials-grid{grid-template-columns:repeat(2,1fr);}
+    .proceso-list{grid-template-columns:1fr;}
+    .card{grid-template-columns:100px 1fr;}
+    section{padding:60px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="brand">VETA</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#materiales">Materiales</a></li>
+      <li><a href="#proceso">Proceso</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li><a href="https://wa.me/525500000000" class="btn btn-wine">Escribir</a></li>
+    </ul>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow on-ink">Interiorismo · Ciudad de México</p>
+    <h1>El material define el espacio antes que el mueble</h1>
+    <p class="lede">Diseño de interiores residenciales y comerciales, desde la paleta de materiales hasta la instalación final — un proyecto, un solo equipo.</p>
+    <div class="hero-actions">
+      <a href="#proyectos" class="btn btn-ghost-ink">Ver proyectos</a>
+      <a href="https://wa.me/525500000000" class="btn btn-wine">Agendar visita</a>
+    </div>
+    <div class="swatch-strip">
+      <div class="swatch" style="background:#c9bfa9;"></div>
+      <div class="swatch" style="background:#a9814c;"></div>
+      <div class="swatch" style="background:#d8d2c4;"></div>
+      <div class="swatch" style="background:#6b3341;"></div>
+      <div class="swatch" style="background:#3a3630;"></div>
+    </div>
+  </div>
+</section>
+
+<section id="materiales" class="materials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Paleta base</p>
+        <h2>Los materiales con los que solemos trabajar</h2>
+      </div>
+      <p>Cada proyecto ajusta esta base según la luz y el uso del espacio.</p>
+    </div>
+    <div class="materials-grid reveal">
+      <div class="material-chip">
+        <div class="block" style="background:#c9bfa9;"></div>
+        <p class="code mono">VT-01</p>
+        <p class="name">Lino crudo</p>
+      </div>
+      <div class="material-chip">
+        <div class="block" style="background:#a9814c;"></div>
+        <p class="code mono">VT-02</p>
+        <p class="name">Roble claro</p>
+      </div>
+      <div class="material-chip">
+        <div class="block" style="background:#d8d2c4;"></div>
+        <p class="code mono">VT-03</p>
+        <p class="name">Piedra caliza</p>
+      </div>
+      <div class="material-chip">
+        <div class="block" style="background:#6b3341;"></div>
+        <p class="code mono">VT-04</p>
+        <p class="name">Vino mate</p>
+      </div>
+      <div class="material-chip">
+        <div class="block" style="background:#3a3630;"></div>
+        <p class="code mono">VT-05</p>
+        <p class="name">Negro cálido</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Proyectos recientes</p>
+        <h2>Cuatro espacios, cuatro paletas distintas</h2>
+      </div>
+      <p>Residencial, oficina boutique y un restaurante — cada uno con su propia selección de materiales.</p>
+    </div>
+    <div class="project-grid">
+      <article class="card reveal">
+        <div class="card-art">
+          <svg viewBox="0 0 100 100" fill="none"><rect x="15" y="45" width="50" height="24" rx="6" stroke="currentColor" stroke-width="2"/><rect x="72" y="50" width="16" height="16" stroke="currentColor" stroke-width="1.6"/><rect x="10" y="78" width="80" height="10" stroke="currentColor" stroke-width="1.2" opacity=".5"/></svg>
+        </div>
+        <div class="card-body">
+          <p class="card-type mono">Residencial</p>
+          <h3 class="card-title">Sala en Roma Norte</h3>
+          <p class="card-meta">Ciudad de México · 45 m² · 2025</p>
+          <div class="card-swatches"><span style="background:#c9bfa9;"></span><span style="background:#a9814c;"></span><span style="background:#3a3630;"></span></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-art">
+          <svg viewBox="0 0 100 100" fill="none"><path d="M15 30 L60 30 L60 55 L15 55 Z" stroke="currentColor" stroke-width="2"/><circle cx="75" cy="40" r="7" stroke="currentColor" stroke-width="1.6"/><circle cx="75" cy="62" r="7" stroke="currentColor" stroke-width="1.6"/></svg>
+        </div>
+        <div class="card-body">
+          <p class="card-type mono">Oficina boutique</p>
+          <h3 class="card-title">Recepción Estudio Alba</h3>
+          <p class="card-meta">Ciudad de México · 60 m² · 2024</p>
+          <div class="card-swatches"><span style="background:#d8d2c4;"></span><span style="background:#3a3630;"></span><span style="background:#a9814c;"></span></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-art">
+          <svg viewBox="0 0 100 100" fill="none"><rect x="18" y="35" width="46" height="30" rx="3" stroke="currentColor" stroke-width="2"/><rect x="10" y="40" width="8" height="12" stroke="currentColor" stroke-width="1.6"/><rect x="64" y="40" width="8" height="12" stroke="currentColor" stroke-width="1.6"/></svg>
+        </div>
+        <div class="card-body">
+          <p class="card-type mono">Residencial</p>
+          <h3 class="card-title">Recámara principal</h3>
+          <p class="card-meta">Cuernavaca · 28 m² · 2025</p>
+          <div class="card-swatches"><span style="background:#c9bfa9;"></span><span style="background:#6b3341;"></span><span style="background:#a9814c;"></span></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-art">
+          <svg viewBox="0 0 100 100" fill="none"><rect x="12" y="40" width="76" height="14" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="70" r="6" stroke="currentColor" stroke-width="1.6"/><circle cx="44" cy="70" r="6" stroke="currentColor" stroke-width="1.6"/><circle cx="64" cy="70" r="6" stroke="currentColor" stroke-width="1.6"/></svg>
+        </div>
+        <div class="card-body">
+          <p class="card-type mono">Restaurante</p>
+          <h3 class="card-title">Barra y estar</h3>
+          <p class="card-meta">Ciudad de México · 90 m² · 2023</p>
+          <div class="card-swatches"><span style="background:#a9814c;"></span><span style="background:#d8d2c4;"></span><span style="background:#3a3630;"></span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="proceso" class="proceso">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow on-ink">Cómo trabajamos</p>
+        <h2>Cuatro etapas, sin sorpresas a mitad de camino</h2>
+      </div>
+    </div>
+    <div class="proceso-list reveal">
+      <div class="proceso-item">
+        <p class="num mono">01</p>
+        <h3>Diagnóstico</h3>
+        <p>Visitamos el espacio, tomamos medidas y platicamos cómo se usa cada área en el día a día.</p>
+      </div>
+      <div class="proceso-item">
+        <p class="num mono">02</p>
+        <h3>Concepto y paleta</h3>
+        <p>Proponemos estilo, materiales y un primer moodboard con la dirección del proyecto.</p>
+      </div>
+      <div class="proceso-item">
+        <p class="num mono">03</p>
+        <h3>Selección y compras</h3>
+        <p>Definimos mobiliario, telas y acabados, ya cotizados y listos para ordenar.</p>
+      </div>
+      <div class="proceso-item">
+        <p class="num mono">04</p>
+        <h3>Instalación</h3>
+        <p>Montaje en sitio y ajustes finales de acomodo, hasta dejar el espacio listo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="contact">
+  <div class="wrap">
+    <div class="contact-grid reveal">
+      <div>
+        <p class="eyebrow">Contacto</p>
+        <h2>Cuéntanos de tu espacio</h2>
+        <p class="lede">Una primera visita nos basta para proponerte una dirección de diseño y un rango de presupuesto.</p>
+        <div class="contact-links">
+          <a href="https://wa.me/525500000000">WhatsApp — 55 0000 0000</a>
+          <a href="mailto:hola@estudioveta.mx">hola@estudioveta.mx</a>
+          <a href="#">Taller en Roma Norte, Ciudad de México</a>
+        </div>
+      </div>
+      <form onsubmit="return false;">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" type="text" placeholder="¿Cómo te llamas?">
+        <label for="espacio">Tipo de espacio</label>
+        <input id="espacio" type="text" placeholder="Ej. sala y comedor, 40 m²">
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" rows="3" placeholder="Cuéntanos qué te gustaría lograr"></textarea>
+        <button class="btn btn-wine" type="submit" style="align-self:flex-start; margin-top:8px;">Enviar</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <span class="brand" style="font-family:'Bodoni Moda',serif;">VETA</span>
+    <span>© 2026 Veta, Estudio de Interiorismo · Página de ejemplo</span>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('menuToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', false);
+  }));
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReduced && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.15});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
